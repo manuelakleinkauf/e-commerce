@@ -78,7 +78,9 @@ async function update(id, product) {
     price: product.price ?? existing.price,
     specifications:
       product.specifications !== undefined
-        ? JSON.stringify(product.specifications)
+        ? typeof product.specifications === "string"
+          ? product.specifications
+          : JSON.stringify(product.specifications)
         : existing.specifications,
     thumb: product.thumb ?? existing.thumb,
     quantity: product.quantity ?? existing.quantity,
@@ -94,6 +96,7 @@ async function update(id, product) {
       updated.price,
       updated.specifications,
       updated.thumb,
+      updated.quantity,
       id,
     ]
   );
